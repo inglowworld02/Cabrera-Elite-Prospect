@@ -54,7 +54,7 @@ function build(){
   '@media (max-width:640px){#ceCookie{left:8px;right:8px;bottom:56px;grid-template-columns:1fr;padding:10px 12px;font-size:12px;line-height:1.4}#ceCookie b{font-size:16px;margin-bottom:0}#ceCookie .row{grid-column:1;grid-row:auto;margin-top:8px}#ceCookie button{flex:1;min-height:40px;padding:0 12px}}'+
   '@media (prefers-reduced-motion:reduce){#ceCookie button{transition:none}}';
   document.head.appendChild(st);
-  box=document.createElement('div');box.id='ceCookie';box.setAttribute('role','dialog');box.setAttribute('aria-live','polite');
+  box=document.createElement('div');box.id='ceCookie';box.setAttribute('role','dialog');box.setAttribute('aria-label','Cookies');box.setAttribute('aria-live','polite');
   box.innerHTML='<b></b><p></p><div class="row"><button class="ok" data-v="accepted"></button><button data-v="declined"></button></div>';
   box.addEventListener('click',function(e){
     var v=e.target&&e.target.getAttribute&&e.target.getAttribute('data-v');

@@ -140,3 +140,8 @@ main{display:block}
 .es-hint button:active{transform:scale(.96)}
 .es-hint .es-hint-yes{background:#C9A15A;border-color:#C9A15A;color:#0B0A0F}
 @media (max-width:640px){.es-hint{left:8px;right:8px;max-width:none}}
+
+/* ===== Accesibilidad: foco visible con teclado y enlace "saltar al contenido" en todas las páginas ===== */
+html body a:focus-visible,html body button:focus-visible,html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body [tabindex]:focus-visible{outline:2px solid #E4C07C;outline-offset:2px}
+.skip-link{position:absolute;left:-9999px;top:8px;background:#C9A15A;color:#0B0A0F;padding:10px 16px;border-radius:6px;font-weight:700;z-index:400;text-decoration:none}
+.skip-link:focus{left:12px}
