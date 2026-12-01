@@ -234,8 +234,8 @@ def build_sitemap():
     today = __import__('datetime').date.today().isoformat()
     urls = []
     for page, path in TWINS.items():
-        if page in NOINDEX_TWINS:
-            continue
+        if page in NOINDEX_TWINS or 'noindex' in (ROOT / page).read_text(encoding='utf-8'):
+            continue   # páginas con noindex no van en el sitemap
         en = SITE + path
         es = SITE + '/es' + (path if path != '/' else '/')
         for loc in (en, es):
