@@ -145,3 +145,8 @@ main{display:block}
 html body a:focus-visible,html body button:focus-visible,html body input:focus-visible,html body select:focus-visible,html body textarea:focus-visible,html body summary:focus-visible,html body [tabindex]:focus-visible{outline:2px solid #E4C07C;outline-offset:2px}
 .skip-link{position:absolute;left:-9999px;top:8px;background:#C9A15A;color:#0B0A0F;padding:10px 16px;border-radius:6px;font-weight:700;z-index:400;text-decoration:none}
 .skip-link:focus{left:12px}
+
+/* ===== Áreas táctiles de al menos 24px (WCAG 2.2) en pie de página y menú ===== */
+footer.site a,footer.legal a,.pay-note a,label.chk a{display:inline-block;padding:5px 2px}
+footer.site a[hidden],footer.legal a[hidden]{display:none}
+nav.top .nav-links a{padding-top:7px;padding-bottom:7px}
