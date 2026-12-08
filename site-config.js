@@ -24,7 +24,7 @@ window.CE_CONFIG = {
   videos: [
     { src: 'images/teaser.mp4', poster: 'images/teaser.jpg', url: 'https://www.instagram.com/reel/DfKADk_BEFS/', seconds: 10, label_en: 'Prospects Game', label_es: 'Juego de Prospectos' },
     { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: 'https://www.instagram.com/reel/DfQP2J8MKxW/', seconds: 5, label_en: 'Game Vlog', label_es: 'Vlog del juego' },
-    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: 'https://www.instagram.com/reel/DfaXp6zvYyP/', seconds: 6, label_en: 'Highlights', label_es: 'Lo mejor del juego' }
+    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: 'https://www.instagram.com/reel/DfaXp6zvYyP/', seconds: 4, label_en: 'Highlights', label_es: 'Lo mejor del juego' }
   ],
 
   // ---- HORARIO SEMANAL (vacío = no se muestra). Pon SOLO los días reales. Ejemplo:
