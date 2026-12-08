@@ -18,12 +18,13 @@ window.CE_CONFIG = {
 
   // ---- VIDEOS (sección "Míranos en acción") ----
   // Cada video: src (MP4 liviano en images/), poster (foto de portada), url (enlace del reel en Instagram) y seconds (a qué segundo se detiene).
+  // label_en / label_es: etiqueta corta sobre el video.
   // Al terminar o llegar a "seconds", aparece "¿Quieres ver el resto?" con el botón al reel + "Ver otra vez".
   // Si "url" está vacío, el botón lleva al perfil de Instagram hasta que pongas el enlace del reel.
   videos: [
-    { src: 'images/teaser.mp4', poster: 'images/teaser.jpg', url: 'https://www.instagram.com/reel/DfKADk_BEFS/', seconds: 10 },
-    { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: 'https://www.instagram.com/reel/DfQP2J8MKxW/', seconds: 5 },
-    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: 'https://www.instagram.com/reel/DfaXp6zvYyP/', seconds: 12 }
+    { src: 'images/teaser.mp4', poster: 'images/teaser.jpg', url: 'https://www.instagram.com/reel/DfKADk_BEFS/', seconds: 10, label_en: 'Prospects Game', label_es: 'Juego de Prospectos' },
+    { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: 'https://www.instagram.com/reel/DfQP2J8MKxW/', seconds: 5, label_en: 'Game Vlog', label_es: 'Vlog del juego' },
+    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: 'https://www.instagram.com/reel/DfaXp6zvYyP/', seconds: 6, label_en: 'Highlights', label_es: 'Lo mejor del juego' }
   ],
 
   // ---- HORARIO SEMANAL (vacío = no se muestra). Pon SOLO los días reales. Ejemplo:

@@ -118,6 +118,7 @@
       play.addEventListener('click', start);
       v.addEventListener('click', function(){ if(v.paused) start(); else v.pause(); });
       snd.addEventListener('click', function(){ v.muted=!v.muted; snd.textContent = v.muted ? (es?'Activar sonido':'Sound on') : (es?'Silenciar':'Mute'); });
+      var lab=es?it.label_es:it.label_en; if(lab){ var tag=el('span','vid-tag', lab); tag.setAttribute('aria-hidden','true'); stage.appendChild(tag); }
       stage.appendChild(v); stage.appendChild(play); stage.appendChild(snd); stage.appendChild(over); row.appendChild(stage);
       vids.push(v);
       // Only the first clip autoplays (muted, when in view); the others start on tap to keep the page light.
@@ -130,6 +131,10 @@
       }
     });
     box.appendChild(row);
+    var follow=el('a','btn btn-outline vid-follow', es?'Más videos en @cabreraelitebaseball →':'More videos on @cabreraelitebaseball →');
+    follow.href=IG_PROFILE; follow.target='_blank'; follow.rel='noopener';
+    follow.addEventListener('click', function(){ if(window.ceTrack) window.ceTrack('video_to_instagram'); });
+    box.appendChild(follow);
   }
 
   // ---------- Weekly schedule + booking button ----------

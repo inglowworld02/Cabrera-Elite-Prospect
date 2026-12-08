@@ -608,6 +608,8 @@
   .vid-row.multi{ justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; -webkit-overflow-scrolling:touch; }
   .vid-row.multi .vid-stage{ flex:0 0 min(290px,76vw); width:auto; margin:0; scroll-snap-align:center; }
   .vid-row.multi > :first-child{ margin-left:auto; } .vid-row.multi > :last-child{ margin-right:auto; }
+  .vid-tag{ position:absolute; left:10px; top:10px; z-index:2; font:700 11.5px Inter,sans-serif; letter-spacing:.6px; text-transform:uppercase; color:var(--gold-2); background:rgba(11,10,15,.72); border:1px solid rgba(228,192,124,.5); padding:5px 10px; border-radius:20px; pointer-events:none; }
+  .vid-follow{ display:inline-block; margin-top:14px; }
   .vid-stage video{ width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; }
   .vid-poster{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; text-decoration:none; color:var(--cream); background:linear-gradient(160deg,#5B3A96,#241638 70%); padding:24px; }
   .vid-poster img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.55; }
@@ -620,7 +622,7 @@
   .vid-bigplay::after{ content:''; position:absolute; left:50%; top:50%; transform:translate(-38%,-50%); border-style:solid; border-width:13px 0 13px 22px; border-color:transparent transparent transparent var(--gold-2); }
   .vid-sound,.vid-replay{ font:700 12.5px Inter,sans-serif; border-radius:20px; border:1px solid rgba(228,192,124,.55); background:rgba(11,10,15,.7); color:var(--gold-2); padding:7px 13px; cursor:pointer; }
   .vid-sound{ position:absolute; right:10px; bottom:10px; }
-  .vid-over{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:26px; background:linear-gradient(180deg,rgba(11,10,15,.78),rgba(36,22,56,.94)); }
+  .vid-over{ z-index:3; position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; padding:26px; background:linear-gradient(180deg,rgba(11,10,15,.78),rgba(36,22,56,.94)); }
   .vid-over p{ margin:0; font:400 34px/1 'Bebas Neue',Impact,sans-serif; color:var(--gold-2); }
   .vid-over .btn{ text-align:center; }
   .ce-sched{ padding:70px 0; border-bottom:1px solid var(--line); }
