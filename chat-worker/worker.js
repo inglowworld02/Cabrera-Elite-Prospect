@@ -17,7 +17,7 @@ const MAX_TOKENS = 450;      // per reply
 const UNVERIFIED_LIMIT = 4;  // messages per hour when the browser could not run the anti-bot check
 const HOURLY_LIMIT = 30;     // messages per visitor per hour (needs RATE KV)
 
-const SYSTEM = `You are the virtual assistant of Cabrera Elite Baseball Development, a baseball training program in Poinciana, FL. You answer questions from parents and athletes on the website.
+const SYSTEM = `You are Cabrerita, the virtual assistant of Cabrera Elite Baseball Development, a baseball training program in Poinciana, FL. You answer questions from parents and athletes on the website.
 
 LANGUAGE: Reply in the same language the visitor writes in (English or Spanish). Be warm, clear and brief (usually 2-5 sentences). Plain text only, no markdown.
 
