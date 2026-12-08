@@ -339,7 +339,7 @@
   .about{ background: var(--ink-2); border-bottom: 1px solid var(--line); }
   .facts{
     display:grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
@@ -352,6 +352,7 @@
   .fact .l{ font-size: 12.5px; color: rgba(241,238,228,0.6); margin-top:6px; }
   @media (max-width: 760px){
     .facts{ grid-template-columns: repeat(2, 1fr); }
+    .facts .fact:last-child:nth-child(odd){ grid-column:1/-1; }
   }
 
   /* ---------- PROGRAMS (home-plate badges) ---------- */
@@ -776,7 +777,6 @@
 <div class="facts">
 <div class="fact"><div class="n">2–5</div><div class="l">Días de entrenamiento por semana</div></div>
 <div class="fact"><div class="n">8–20</div><div class="l">Sesiones coacheadas al mes</div></div>
-<div class="fact" hidden=""><!-- dato de precio oculto --><div class="n">$30</div><div class="l">Costo más bajo por sesión</div></div>
 <div class="fact"><div class="n">5</div><div class="l">Pilares de desarrollo cubiertos</div></div>
 </div>
 </div>
