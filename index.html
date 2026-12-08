@@ -608,6 +608,20 @@
   .vid-row.multi{ justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; padding:4px 2px 14px; -webkit-overflow-scrolling:touch; }
   .vid-row.multi .vid-stage{ flex:0 0 min(290px,76vw); width:auto; margin:0; scroll-snap-align:center; }
   .vid-row.multi > :first-child{ margin-left:auto; } .vid-row.multi > :last-child{ margin-right:auto; }
+  .ce-video{ position:relative; overflow:hidden; }
+  .ce-video::before{ content:''; position:absolute; left:50%; top:-120px; width:900px; height:420px; transform:translateX(-50%); background:radial-gradient(closest-side, rgba(228,192,124,.16), transparent); pointer-events:none; }
+  .ce-video .section-head h2{ text-shadow:0 0 34px rgba(228,192,124,.28); }
+  .vid-row{ position:relative; }
+  .vid-row.multi{ padding:26px 10px 30px; }
+  .vid-stage{ transition:transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+  .vid-stage:hover{ transform:translateY(-6px); border-color:var(--gold-2); box-shadow:0 26px 60px rgba(0,0,0,.65), 0 0 0 1px rgba(228,192,124,.35); }
+  .vid-stage.playing{ border-color:var(--gold-2); box-shadow:0 22px 60px rgba(0,0,0,.65), 0 0 34px rgba(228,192,124,.28); }
+  @media(min-width:900px){ .vid-row.multi .vid-stage:nth-child(2){ flex-basis:330px; } .vid-row.multi .vid-stage:nth-child(2):hover{ transform:translateY(-6px); } }
+  .vid-bar{ position:absolute; left:0; bottom:0; height:4px; width:0; z-index:2; background:linear-gradient(90deg,var(--gold),var(--gold-2)); transition:width .25s linear; pointer-events:none; }
+  .vid-stage.playing .vid-tag::before{ content:''; display:inline-block; width:7px; height:7px; border-radius:50%; background:var(--gold-2); margin-right:7px; animation:vidPulse 1.1s ease-in-out infinite; }
+  @keyframes vidPulse{ 50%{ opacity:.25; transform:scale(.7); } }
+  @media(prefers-reduced-motion:reduce){ .vid-stage,.vid-bar{ transition:none; } .vid-stage:hover{ transform:none; } .vid-stage.playing .vid-tag::before{ animation:none; } }
+  .vid-follow{ box-shadow:0 0 0 0 rgba(228,192,124,0); }
   .vid-tag{ position:absolute; left:10px; top:10px; z-index:2; font:700 11.5px Inter,sans-serif; letter-spacing:.6px; text-transform:uppercase; color:var(--gold-2); background:rgba(11,10,15,.72); border:1px solid rgba(228,192,124,.5); padding:5px 10px; border-radius:20px; pointer-events:none; }
   .vid-follow{ display:inline-block; margin-top:14px; }
   .vid-stage video{ width:100%; height:100%; object-fit:cover; display:block; cursor:pointer; }

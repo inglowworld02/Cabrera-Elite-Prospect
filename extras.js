@@ -109,12 +109,13 @@
       var play=el('button','vid-bigplay'); play.type='button'; play.setAttribute('aria-label', es?'Reproducir':'Play');
       var snd=el('button','vid-sound', es?'Activar sonido':'Sound on'); snd.type='button';
       function stop(){ v.pause(); over.hidden=false; play.hidden=true; }
-      v.addEventListener('timeupdate', function(){ if(v.currentTime>=limit) stop(); });
+      var bar=el('i','vid-bar'); bar.setAttribute('aria-hidden','true'); stage.appendChild(bar);
+      v.addEventListener('timeupdate', function(){ bar.style.width=Math.min(100,(v.currentTime/limit)*100)+'%'; if(v.currentTime>=limit) stop(); });
       v.addEventListener('ended', stop);
-      v.addEventListener('play', function(){ play.hidden=true; vids.forEach(function(o){ if(o!==v && !o.paused) o.pause(); }); });
-      v.addEventListener('pause', function(){ if(over.hidden) play.hidden=false; });
+      v.addEventListener('play', function(){ stage.classList.add('playing'); play.hidden=true; vids.forEach(function(o){ if(o!==v && !o.paused) o.pause(); }); });
+      v.addEventListener('pause', function(){ stage.classList.remove('playing'); if(over.hidden) play.hidden=false; });
       function start(){ over.hidden=true; if(v.currentTime>=limit-0.2) v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); }
-      rep.addEventListener('click', start);
+      rep.addEventListener('click', function(){ bar.style.width='0'; start(); });
       play.addEventListener('click', start);
       v.addEventListener('click', function(){ if(v.paused) start(); else v.pause(); });
       snd.addEventListener('click', function(){ v.muted=!v.muted; snd.textContent = v.muted ? (es?'Activar sonido':'Sound on') : (es?'Silenciar':'Mute'); });
