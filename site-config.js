@@ -16,16 +16,15 @@ window.CE_CONFIG = {
   // Cuántos atletas por entrenador en cada sesión (solo el número, ej. 8). Vacío = no se muestra.
   athletesPerCoach: '',
 
-  // ---- VIDEO (sección "Míranos en acción") ----
-  // Enlace del reel en Instagram. Con solo esto, la sección muestra una tarjeta que lleva a Instagram a ver el video completo.
-  videoUrl: 'https://www.instagram.com/reel/DfKADk_BEFS/',
-  // Para que una PARTE del video se reproduzca en tu página y el resto se vea en Instagram:
-  //   1) Recorta los primeros segundos del video (CapCut, o el editor del celular) y expórtalo como MP4 liviano (menos de 5 MB).
-  //   2) Súbelo a la carpeta images/ de GitHub con el nombre teaser.mp4 (y una foto de portada teaser.jpg).
-  //   3) Escribe aquí abajo 'images/teaser.mp4' y 'images/teaser.jpg'.
-  videoTeaser: 'images/teaser.mp4',
-  videoPoster: 'images/teaser.jpg',
-  videoSeconds: 10,     // el clip se detiene a estos segundos y aparece el botón "Ver completo en Instagram"
+  // ---- VIDEOS (sección "Míranos en acción") ----
+  // Cada video: src (MP4 liviano en images/), poster (foto de portada), url (enlace del reel en Instagram) y seconds (a qué segundo se detiene).
+  // Al terminar o llegar a "seconds", aparece "¿Quieres ver el resto?" con el botón al reel + "Ver otra vez".
+  // Si "url" está vacío, el botón lleva al perfil de Instagram hasta que pongas el enlace del reel.
+  videos: [
+    { src: 'images/teaser.mp4', poster: 'images/teaser.jpg', url: 'https://www.instagram.com/reel/DfKADk_BEFS/', seconds: 10 },
+    { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: '', seconds: 5 },
+    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: '', seconds: 12 }
+  ],
 
   // ---- HORARIO SEMANAL (vacío = no se muestra). Pon SOLO los días reales. Ejemplo:
   // { day_en: 'Monday', day_es: 'Lunes', time: '4:30 – 6:30 pm', note_en: 'All levels', note_es: 'Todos los niveles' }

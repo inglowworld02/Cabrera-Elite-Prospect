@@ -70,60 +70,66 @@
     show('offers', o.length>0);
   }
 
-  // ---------- Video: a short clip here, the rest on Instagram ----------
+  // ---------- Videos: short clips here, the rest on Instagram ----------
+  var IG_PROFILE='https://www.instagram.com/cabreraelitebaseball/';
+  function videoList(){
+    var l=(C.videos||[]).filter(function(x){ return x && safeVid(x.src); });
+    if(!l.length && (safeVid(C.videoTeaser) || safeUrl(C.videoUrl))) l=[{src:C.videoTeaser, poster:C.videoPoster, url:C.videoUrl, seconds:C.videoSeconds}];
+    return l;
+  }
   function renderVideo(){
     var box=document.getElementById('ceVideoBox'); if(!box) return;
     box.textContent='';
-    if(!safeUrl(C.videoUrl)){ show('video', false); return; }
+    var list=videoList();
+    if(!list.length){ show('video', false); return; }
     show('video', true);
     var es=lang()==='es';
-    function cta(cls){
-      var a=el('a', cls||'btn btn-gold', es?'Ver el video completo en Instagram →':'Watch the full video on Instagram →');
-      a.href=C.videoUrl; a.target='_blank'; a.rel='noopener';
-      a.addEventListener('click', function(){ if(window.ceTrack) window.ceTrack('video_to_instagram'); });
-      return a;
-    }
-    var stage=el('div','vid-stage');
-    if(!safeVid(C.videoTeaser)){
-      // No clip uploaded yet: a poster card that opens the reel on Instagram.
-      var a=cta('vid-poster');
-      a.textContent='';
-      if(safeImg(C.videoPoster)){ var im=el('img'); im.src=C.videoPoster; im.alt=''; im.loading='lazy'; a.appendChild(im); }
-      a.appendChild(el('span','vid-play'));
-      a.appendChild(el('b','', es?'Cabrera Elite en acción':'Cabrera Elite in action'));
-      a.appendChild(el('span','vid-sub', es?'Ver en Instagram →':'Watch on Instagram →'));
-      stage.appendChild(a); box.appendChild(stage); return;
-    }
-    var v=document.createElement('video');
-    v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.preload='metadata';
-    v.src=C.videoTeaser; if(safeImg(C.videoPoster)) v.poster=C.videoPoster;
-    v.setAttribute('aria-label', es?'Avance del video de Cabrera Elite':'Cabrera Elite video preview');
-    var limit=Math.max(3, parseInt(C.videoSeconds,10)||10);
-    var over=el('div','vid-over'); over.hidden=true;
-    over.appendChild(el('p','', es?'¿Quieres ver el resto?':'Want to see the rest?'));
-    over.appendChild(cta());
-    var rep=el('button','vid-replay', es?'Ver otra vez':'Replay'); rep.type='button';
-    over.appendChild(rep);
-    var play=el('button','vid-bigplay'); play.type='button'; play.setAttribute('aria-label', es?'Reproducir':'Play');
-    var snd=el('button','vid-sound', es?'Activar sonido':'Sound on'); snd.type='button';
-    function stop(){ v.pause(); over.hidden=false; play.hidden=true; }
-    v.addEventListener('timeupdate', function(){ if(v.currentTime>=limit) stop(); });
-    v.addEventListener('ended', stop);
-    v.addEventListener('play', function(){ play.hidden=true; });
-    v.addEventListener('pause', function(){ if(over.hidden) play.hidden=false; });
-    function start(){ over.hidden=true; if(v.currentTime>=limit-0.2) v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); }
-    rep.addEventListener('click', start);
-    play.addEventListener('click', start);
-    v.addEventListener('click', function(){ if(v.paused) start(); else v.pause(); });
-    snd.addEventListener('click', function(){ v.muted=!v.muted; snd.textContent = v.muted ? (es?'Activar sonido':'Sound on') : (es?'Silenciar':'Mute'); });
-    stage.appendChild(v); stage.appendChild(play); stage.appendChild(snd); stage.appendChild(over); box.appendChild(stage);
-    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if(!calm && 'IntersectionObserver' in window){
-      var seen=false;
-      new IntersectionObserver(function(en){ en.forEach(function(x){
-        if(x.isIntersecting && !seen){ seen=true; start(); } else if(!x.isIntersecting && !v.paused){ v.pause(); }
-      }); }, {threshold:0.6}).observe(stage);
-    }
+    var row=el('div','vid-row'); if(list.length>1) row.className+=' multi';
+    var vids=[];
+    list.forEach(function(it, idx){
+      var link = safeUrl(it.url) ? it.url : '';
+      var stage=el('div','vid-stage');
+      function cta(cls){
+        var a=el('a', cls||'btn btn-gold', link ? (es?'Ver el video completo en Instagram →':'Watch the full video on Instagram →') : (es?'Síguenos en Instagram →':'Follow us on Instagram →'));
+        a.href=link||IG_PROFILE; a.target='_blank'; a.rel='noopener';
+        a.addEventListener('click', function(){ if(window.ceTrack) window.ceTrack('video_to_instagram'); });
+        return a;
+      }
+      var v=document.createElement('video');
+      v.muted=true; v.defaultMuted=true; v.playsInline=true; v.setAttribute('playsinline','');
+      v.preload = idx===0 ? 'metadata' : 'none';
+      v.src=it.src; if(safeImg(it.poster)) v.poster=it.poster;
+      v.setAttribute('aria-label', (es?'Avance del video de Cabrera Elite ':'Cabrera Elite video preview ')+(idx+1));
+      var limit=Math.max(3, parseInt(it.seconds,10)||10);
+      var over=el('div','vid-over'); over.hidden=true;
+      over.appendChild(el('p','', es?'¿Quieres ver el resto?':'Want to see the rest?'));
+      over.appendChild(cta());
+      var rep=el('button','vid-replay', es?'Ver otra vez':'Replay'); rep.type='button';
+      over.appendChild(rep);
+      var play=el('button','vid-bigplay'); play.type='button'; play.setAttribute('aria-label', es?'Reproducir':'Play');
+      var snd=el('button','vid-sound', es?'Activar sonido':'Sound on'); snd.type='button';
+      function stop(){ v.pause(); over.hidden=false; play.hidden=true; }
+      v.addEventListener('timeupdate', function(){ if(v.currentTime>=limit) stop(); });
+      v.addEventListener('ended', stop);
+      v.addEventListener('play', function(){ play.hidden=true; vids.forEach(function(o){ if(o!==v && !o.paused) o.pause(); }); });
+      v.addEventListener('pause', function(){ if(over.hidden) play.hidden=false; });
+      function start(){ over.hidden=true; if(v.currentTime>=limit-0.2) v.currentTime=0; var p=v.play(); if(p&&p.catch) p.catch(function(){ play.hidden=false; }); }
+      rep.addEventListener('click', start);
+      play.addEventListener('click', start);
+      v.addEventListener('click', function(){ if(v.paused) start(); else v.pause(); });
+      snd.addEventListener('click', function(){ v.muted=!v.muted; snd.textContent = v.muted ? (es?'Activar sonido':'Sound on') : (es?'Silenciar':'Mute'); });
+      stage.appendChild(v); stage.appendChild(play); stage.appendChild(snd); stage.appendChild(over); row.appendChild(stage);
+      vids.push(v);
+      // Only the first clip autoplays (muted, when in view); the others start on tap to keep the page light.
+      var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(idx===0 && !calm && 'IntersectionObserver' in window){
+        var seen=false;
+        new IntersectionObserver(function(en){ en.forEach(function(x){
+          if(x.isIntersecting && !seen){ seen=true; start(); } else if(!x.isIntersecting && !v.paused){ v.pause(); }
+        }); }, {threshold:0.6}).observe(stage);
+      }
+    });
+    box.appendChild(row);
   }
 
   // ---------- Weekly schedule + booking button ----------
