@@ -422,7 +422,6 @@
 <div class="plan-days">PAGO POR DÍA</div>
 <div class="plan-name">Single Practice</div>
 </div>
-<div class="plan-price">$50<small> / sesión</small></div>
 </div>
 <div class="plan-desc">Sin compromiso mensual · 1 sesión coacheada.</div>
 </div>
@@ -433,9 +432,8 @@
 <div class="plan-days">2 DÍAS / SEMANA</div>
 <div class="plan-name">Plan 2 Días</div>
 </div>
-<div class="plan-price">$280<small> / mes</small></div>
 </div>
-<div class="plan-desc">8 sesiones al mes · $35 por sesión.</div>
+<div class="plan-desc">8 sesiones al mes.</div>
 </div>
 <div class="plan" data-plan="Plan 3 Days" data-price="400" data-stripe="https://buy.stripe.com/28E6oG63j6Ypa6peSKafS07" data-unit="month">
 <div class="plan-badge">Más popular</div>
@@ -445,9 +443,8 @@
 <div class="plan-days">3 DÍAS / SEMANA</div>
 <div class="plan-name">Plan 3 Días</div>
 </div>
-<div class="plan-price">$400<small> / mes</small></div>
 </div>
-<div class="plan-desc">12 sesiones al mes · ~$33 por sesión.</div>
+<div class="plan-desc">12 sesiones al mes.</div>
 </div>
 <div class="plan" data-plan="Plan 5 Days" data-price="600" data-stripe="https://buy.stripe.com/14AcN41N382tbat6meafS08" data-unit="month">
 <div class="plan-badge value">Mejor valor</div>
@@ -457,9 +454,8 @@
 <div class="plan-days">5 DÍAS / SEMANA</div>
 <div class="plan-name">Plan 5 Días</div>
 </div>
-<div class="plan-price">$600<small> / mes</small></div>
 </div>
-<div class="plan-desc">20 sesiones al mes · $30 por sesión.</div>
+<div class="plan-desc">20 sesiones al mes.</div>
 </div>
 </div>
 <p class="plan-hint" id="hintMonthly" style="display:none;">Plan mensual: pagas hoy y se renueva automáticamente cada mes, el mismo día, hasta que canceles. El cobro del próximo mes corresponde a un mes nuevo, no es un cobro doble.</p>
@@ -495,7 +491,7 @@
 <p class="pay-note">
       🔒 Serás redirigido a la pasarela de pago segura (Stripe). Cabrera Elite no almacena ni procesa directamente los datos de tu tarjeta.
     </p>
-<p class="pay-note" style="margin-top:8px;">Precios en USD. El impuesto sobre ventas aplicable, si lo hay, lo calcula Stripe al pagar. Los planes mensuales se renuevan automáticamente hasta que se cancelen.</p>
+<p class="pay-note" style="margin-top:8px;">Los precios se muestran en USD en la página de pago de Stripe. El impuesto de ventas aplicable, si lo hay, lo calcula Stripe al pagar. Los planes mensuales se renuevan automáticamente hasta que se cancelen.</p>
 </section>
 <!-- CONFIRMACIÓN -->
 <section class="panel done-screen" id="panel-done">
@@ -640,7 +636,7 @@
       <div class="row"><span class="muted">${t('Position')}</span><span>${esc(t(a.posicion))}</span></div>
       <div class="row"><span class="muted">Plan</span><span>${t(state.plan)}</span></div>
       ${state.unit === 'month' ? `<div class="row"><span class="muted">${t('Renewal')}</span><span style="text-align:right;max-width:62%">${t('Renews automatically every month until cancelled. Cancel anytime from the customer portal.')}</span></div>` : ''}
-      <div class="row total"><span>${state.unit === 'session' ? t('Total per session') : t('Total monthly')}</span><span class="amt">$${state.price} USD</span></div>
+      <div class="row"><span class="muted">${t('Price')}</span><span style="text-align:right;max-width:62%">${t('Shown on the secure Stripe payment page before you pay')}</span></div>
     `;
   }
 
