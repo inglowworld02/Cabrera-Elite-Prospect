@@ -22,8 +22,8 @@ window.CE_CONFIG = {
   // Si "url" está vacío, el botón lleva al perfil de Instagram hasta que pongas el enlace del reel.
   videos: [
     { src: 'images/teaser.mp4', poster: 'images/teaser.jpg', url: 'https://www.instagram.com/reel/DfKADk_BEFS/', seconds: 10 },
-    { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: '', seconds: 5 },
-    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: '', seconds: 12 }
+    { src: 'images/video2.mp4', poster: 'images/video2.jpg', url: 'https://www.instagram.com/reel/DfQP2J8MKxW/', seconds: 5 },
+    { src: 'images/video3.mp4', poster: 'images/video3.jpg', url: 'https://www.instagram.com/reel/DfaXp6zvYyP/', seconds: 12 }
   ],
 
   // ---- HORARIO SEMANAL (vacío = no se muestra). Pon SOLO los días reales. Ejemplo:
