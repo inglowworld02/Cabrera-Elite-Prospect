@@ -8,16 +8,16 @@ var TXT={
  en:{open:'Chat with us',title:'Cabrerita',sub:'AI assistant · not a person',close:'Close',
      hello:"Hi! I'm Cabrerita, the virtual assistant of Cabrera Elite. Ask me about plans, schedule, the free evaluation or how to register.",
      ph:'Type your question…',send:'Send',think:'Typing…',
-     err:'Sorry, I could not answer right now. Please call +1 (863) 268-9210 or email info@cabreraelite.com.',
-     lim:'Too many messages for now. Please try again later or call +1 (863) 268-9210.',
-     cap:'Security check needed. Tap the "I am human" box below, then send your message again. If it does not appear, turn off private browsing or call +1 (863) 268-9210.',
+     err:'Sorry, I could not answer right now. Please call +1 (863) 413-7101 or email info@cabreraelite.com.',
+     lim:'Too many messages for now. Please try again later or call +1 (863) 413-7101.',
+     cap:'Security check needed. Tap the "I am human" box below, then send your message again. If it does not appear, turn off private browsing or call +1 (863) 413-7101.',
      note:"AI replies can contain mistakes. Don't share card numbers or health details. Messages are processed by our AI provider.",priv:'Privacy Policy'},
  es:{open:'Chatea con nosotros',title:'Cabrerita',sub:'Asistente de IA · no es una persona',close:'Cerrar',
      hello:'¡Hola! Soy Cabrerita, el asistente virtual de Cabrera Elite. Pregúntame por los planes, horarios, la evaluación gratis o cómo registrarte.',
      ph:'Escribe tu pregunta…',send:'Enviar',think:'Escribiendo…',
-     err:'Lo siento, no pude responder ahora. Llama al +1 (863) 268-9210 o escribe a info@cabreraelite.com.',
-     lim:'Demasiados mensajes por ahora. Intenta más tarde o llama al +1 (863) 268-9210.',
-     cap:'Falta la verificación de seguridad. Toca la casilla "Soy humano" de abajo y vuelve a enviar tu mensaje. Si no aparece, desactiva la navegación privada o llama al +1 (863) 268-9210.',
+     err:'Lo siento, no pude responder ahora. Llama al +1 (863) 413-7101 o escribe a info@cabreraelite.com.',
+     lim:'Demasiados mensajes por ahora. Intenta más tarde o llama al +1 (863) 413-7101.',
+     cap:'Falta la verificación de seguridad. Toca la casilla "Soy humano" de abajo y vuelve a enviar tu mensaje. Si no aparece, desactiva la navegación privada o llama al +1 (863) 413-7101.',
      note:'Las respuestas de IA pueden tener errores. No compartas números de tarjeta ni datos de salud. Los mensajes los procesa nuestro proveedor de IA.',priv:'Política de privacidad'}
 };
 function lang(){if(document.documentElement.lang==='es')return 'es';var l=null;try{l=localStorage.getItem('ce_lang');}catch(e){}return l==='es'?'es':'en';}

@@ -185,7 +185,7 @@
         var t=(es?'Hola, quiero pedir: ':'Hi, I would like to order: ')+pick(x,'name')
           +(cur?(es?', color ':', color ')+pick(cur,'name'):'')
           +(sel?(es?', talla ':', size ')+sel.value:'');
-        a.href='https://wa.me/18632689210?text='+encodeURIComponent(t);
+        a.href='https://wa.me/18634137101?text='+encodeURIComponent(t);
       }
       if(colors.length){
         var cw=el('div','store-colors'); cw.setAttribute('role','radiogroup'); cw.setAttribute('aria-label','Color');
@@ -233,7 +233,7 @@
    Solo agrega enlaces y avisos. No cambia precios, textos legales ni el formulario. */
 (function(){
   var C = window.CE_CONFIG || {};
-  var WA = '18632689210';
+  var WA = '18634137101';
   function isEs(){ return document.documentElement.lang==='es' || /^\/es(\/|$)/.test(location.pathname); }
   function safeUrl(u){ return /^https:\/\//i.test(u||''); }
   function waUrl(text){ return 'https://api.whatsapp.com/send?phone='+WA+'&text='+encodeURIComponent(text); }
