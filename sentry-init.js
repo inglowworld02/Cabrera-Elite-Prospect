@@ -18,7 +18,15 @@
       fetch(URL, { method: 'POST', body: body, mode: 'no-cors', keepalive: true });
     }catch(e){}
   }
-  window.addEventListener('error', function(e){ send('Error', e.message, { file: e.filename, line: e.lineno }); });
-  window.addEventListener('unhandledrejection', function(e){ send('UnhandledRejection', (e.reason && e.reason.message) || e.reason || 'rejection'); });
+  // Ruido del navegador, no fallos del sitio: las transiciones entre páginas (@view-transition en bg.css)
+  // que el navegador cancela (atrás/adelante, salir rápido) y el autocompletado del navegador de Facebook/Instagram.
+  var IGNORE = /view ?transition|skipTransition|_AutofillCallbackHandler/i;
+  function noise(msg){ return IGNORE.test(String(msg || '')); }
+  window.addEventListener('error', function(e){ if(noise(e.message)) return; send('Error', e.message, { file: e.filename, line: e.lineno }); });
+  window.addEventListener('unhandledrejection', function(e){
+    var r = e.reason, msg = (r && r.message) || r || 'rejection';
+    if(noise(msg)){ e.preventDefault(); return; }
+    send('UnhandledRejection', msg);
+  });
   window.ceReport = function(name, msg){ send(name, msg); };
 })();
