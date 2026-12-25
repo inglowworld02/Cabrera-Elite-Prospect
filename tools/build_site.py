@@ -100,7 +100,12 @@ def patch_head(page):
     m = re.search(r'<meta charset="UTF-8">\n?', s)
     if not m:
         sys.exit(f'{page}: no se encontró <meta charset>')
-    base = '<base href="/">\n' if page == '404.html' and '<base' not in s else ''
+    # 404.html se sirve en cualquier ruta (p. ej. /es/algo): <base> debe ir ANTES de los enlaces relativos del bloque
+    base = ''
+    if page == '404.html':
+        s = re.sub(r'<base href="/">\n?', '', s)
+        m = re.search(r'<meta charset="UTF-8">\n?', s)
+        base = '<base href="/">\n'
     s = s[:m.end()] + base + head_block(page, with_theme) + '\n' + s[m.end():]
     p.write_text(s, encoding='utf-8')
 

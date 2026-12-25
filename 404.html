@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<base href="/">
 <!--ce:head-->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.google-analytics.com https://*.google-analytics.com https://*.googletagmanager.com; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://cabrera-elite-chat.elvisjunior090912.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://challenges.cloudflare.com https://*.ingest.us.sentry.io; frame-src https://challenges.cloudflare.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -12,17 +13,19 @@
 <link rel="stylesheet" href="bg.css">
 <script src="tr.js" defer></script>
 <!--/ce:head-->
-<base href="/">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B0A0F">
 <title>Page not found — Cabrera Elite</title>
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box;
        background:linear-gradient(180deg,#0B0A0F,#241638 160%);color:#F1EEE4;font:16px/1.6 Inter,-apple-system,BlinkMacSystemFont,sans-serif}
   h1{font:400 clamp(64px,16vw,120px)/1 'Bebas Neue',Impact,'Arial Narrow',sans-serif;color:#E4C07C;margin:0}
   p{color:rgba(241,238,228,.75);margin:8px 0 26px}
-  a{display:inline-block;background:#C9A15A;color:#0B0A0F;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px}
+  a{display:inline-block;background:#C9A15A;color:#0B0A0F;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:7px;margin:5px}
+  a.alt{background:transparent;color:#F1EEE4;border:1px solid rgba(241,238,228,.35)}
+  .links{display:flex;flex-wrap:wrap;justify-content:center;max-width:560px}
   a:focus-visible{outline:2px solid #E4C07C;outline-offset:3px}
 </style>
 </head>
@@ -30,7 +33,11 @@
   <div>
     <h1>404</h1>
     <p>That page isn't here. / Esa página no existe.</p>
-    <a href="/">Cabrera Elite — Home / Inicio</a>
+    <div class="links">
+      <a href="/">Cabrera Elite — Home / Inicio</a>
+      <a class="alt" href="/#free-evaluation">Free evaluation / Evaluación gratis</a>
+      <a class="alt" href="/register.html">Register / Registro</a>
+    </div>
   </div>
 </body>
 </html>
