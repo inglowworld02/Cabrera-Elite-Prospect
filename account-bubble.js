@@ -11,6 +11,10 @@ function lang(){
   var l=null;try{l=localStorage.getItem('ce_lang');}catch(e){}
   return l==='es'?'es':'en';
 }
+// Solo para familias que ya pagaron (o que ya abrieron "Mi cuenta"): a una familia nueva la burbuja
+// le confundía ("crea tu cuenta" antes de registrarse). La marca la ponen register.html (?pago=ok) y account.html.
+function isMember(){try{return localStorage.getItem('ce_member')==='1';}catch(e){return false;}}
+if(!isMember())return;
 function getMin(){try{return localStorage.getItem('ce_acc_bubble')==='min';}catch(e){return false;}}
 function setMin(v){try{localStorage.setItem('ce_acc_bubble',v?'min':'');}catch(e){}}
 

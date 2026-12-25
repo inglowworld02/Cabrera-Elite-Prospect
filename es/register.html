@@ -551,6 +551,7 @@
   (function checkReturnFromStripe(){
     const params = new URLSearchParams(window.location.search);
     if (params.get('pago') === 'ok') {
+      try { localStorage.setItem('ce_member', '1'); } catch (e) {}  // muestra la burbuja "Mi cuenta" en adelante
       // Normaliza el nombre del plan (acepta "Plan 3 Días" o "Plan 3 Days") al nombre del sitio
       const planName = (params.get('plan') || '').replace(/D[íi]as/i, 'Days').trim();
       if (planName) {
