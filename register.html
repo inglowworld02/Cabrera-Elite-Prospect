@@ -27,8 +27,8 @@
 <link rel="canonical" href="https://cabreraelite.com/register.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cabrera Elite Baseball Development">
-<meta property="og:title" content="Cabrera Elite Baseball Development — Poinciana, FL">
-<meta property="og:description" content="Daily baseball training in Poinciana, FL, led by a former Colorado Rockies scout. Hitting, pitching, defense, strength and game IQ.">
+<meta property="og:title" content="Athlete Registration — Cabrera Elite Baseball Development">
+<meta property="og:description" content="Register your athlete at Cabrera Elite Baseball Development in Poinciana, FL: choose a plan, sign the waiver and pay securely with Stripe.">
 <meta property="og:url" content="https://cabreraelite.com/register.html">
 <meta property="og:image" content="https://cabreraelite.com/og-image.jpg?v=2">
 <meta name="twitter:card" content="summary_large_image">
@@ -332,7 +332,7 @@
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header>
-  <img src="images/logo.jpg" alt="Cabrera Elite Baseball Development logo">
+  <img src="images/logo-160.jpg" alt="Cabrera Elite Baseball Development logo" width="186" height="160">
   <div class="h-text">
     <b>CABRERA ELITE</b>
     <span>Baseball Development — Athlete registration</span>
@@ -424,10 +424,10 @@
 
   <!-- PASO 2: SELECCIÓN DE PLAN -->
   <section class="panel" id="panel-2">
-    <h2>Choose a plan</h2>
+    <h2 id="planHeading">Choose a plan</h2>
     <p class="lead">The plan sets how many days per week the athlete trains.</p>
 
-    <div class="plans">
+    <div class="plans" role="radiogroup" aria-labelledby="planHeading">
       <div class="plan" data-plan="Single Practice" data-price="50" data-unit="session" data-stripe="https://buy.stripe.com/cNi8wO2R76Yp1zT6meafS05">
         <div class="plan-check"></div>
         <div class="plan-top">
@@ -625,10 +625,27 @@
   });
 
   // Selección de plan
-  document.querySelectorAll('.plan').forEach(card => {
+  // Las tarjetas de plan funcionan como botones de opción: se pueden elegir con teclado
+  // (Tab, flechas, Enter o Espacio) y los lectores de pantalla anuncian cuál está elegida.
+  const planCards = Array.from(document.querySelectorAll('.plan'));
+  planCards.forEach((card, i) => {
+    card.setAttribute('role', 'radio');
+    card.setAttribute('aria-checked', 'false');
+    card.tabIndex = i === 0 ? 0 : -1;
+    card.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); card.click(); return; }
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = planCards[(i + step + planCards.length) % planCards.length];
+      next.focus(); next.click();
+    });
+  });
+  planCards.forEach(card => {
     card.addEventListener('click', () => {
-      document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
+      planCards.forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); c.tabIndex = -1; });
       card.classList.add('selected');
+      card.setAttribute('aria-checked', 'true'); card.tabIndex = 0;
       state.plan = card.dataset.plan;
       state.price = card.dataset.price;
       state.unit = card.dataset.unit;
@@ -734,7 +751,7 @@
 
   document.getElementById('restartBtn').addEventListener('click', () => {
     document.getElementById('formAtleta').reset();
-    document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
+    planCards.forEach((c, i) => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); c.tabIndex = i === 0 ? 0 : -1; });
     document.getElementById('toStep3').disabled = true;
     document.getElementById('hintMonthly').style.display = 'none'; document.getElementById('hintSingle').style.display = 'none';
     cGuardian.checked = cTerms.checked = cWaiver.checked = cMedia.checked = false; sig.value = ''; syncPay();

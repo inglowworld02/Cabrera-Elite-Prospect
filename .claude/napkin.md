@@ -34,6 +34,10 @@
    Do instead: `build_site.py` ya las excluye; no las agregues a mano.
 4. **[2026-12-02] Imágenes nuevas sin `width`/`height` mueven el diseño al cargar**
    Do instead: declarar ambas dimensiones y `alt`; comprobar que no se deforman.
+5. **[2026-12-25] Fotos del roster y certificados se muestran pequeñas (≈170 px y 128 px)**
+   Do instead: subir el original a `images/` y usar en la página una miniatura en `images/thumbs/` (lado corto 360 px; certificados 384 px de ancho, el original va en `data-full` para la ampliación). Videos de portada: 432×768, ~650 kbps, `+faststart`.
+6. **[2026-12-25] Las tarjetas de plan de `register.html` son botones de opción (role=radio)**
+   Do instead: si agregas o cambias un plan, conserva la clase `.plan` dentro de `.plans`; el script les da teclado y `aria-checked`.
 
 ## User Directives
 1. **[2026-12-02] Comunicación en español; contenido público en inglés**

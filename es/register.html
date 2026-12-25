@@ -331,7 +331,7 @@
 <body data-lang="es">
 <a class="skip-link" href="/es/register.html#main">Saltar al contenido</a>
 <header>
-<img alt="Logo de Cabrera Elite Baseball Development" src="images/logo.jpg"/>
+<img alt="Logo de Cabrera Elite Baseball Development" height="160" src="images/logo-160.jpg" width="186"/>
 <div class="h-text">
 <b>CABRERA ELITE</b>
 <span>Baseball Development — Registro de atleta</span>
@@ -412,9 +412,9 @@
 </section>
 <!-- PASO 2: SELECCIÓN DE PLAN -->
 <section class="panel" id="panel-2">
-<h2>Selecciona el plan</h2>
+<h2 id="planHeading">Selecciona el plan</h2>
 <p class="lead">El plan define cuántos días a la semana entrena el atleta.</p>
-<div class="plans">
+<div aria-labelledby="planHeading" class="plans" role="radiogroup">
 <div class="plan" data-plan="Single Practice" data-price="50" data-stripe="https://buy.stripe.com/cNi8wO2R76Yp1zT6meafS05" data-unit="session">
 <div class="plan-check"></div>
 <div class="plan-top">
@@ -597,10 +597,27 @@
   });
 
   // Selección de plan
-  document.querySelectorAll('.plan').forEach(card => {
+  // Las tarjetas de plan funcionan como botones de opción: se pueden elegir con teclado
+  // (Tab, flechas, Enter o Espacio) y los lectores de pantalla anuncian cuál está elegida.
+  const planCards = Array.from(document.querySelectorAll('.plan'));
+  planCards.forEach((card, i) => {
+    card.setAttribute('role', 'radio');
+    card.setAttribute('aria-checked', 'false');
+    card.tabIndex = i === 0 ? 0 : -1;
+    card.addEventListener('keydown', e => {
+      if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); card.click(); return; }
+      const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      const next = planCards[(i + step + planCards.length) % planCards.length];
+      next.focus(); next.click();
+    });
+  });
+  planCards.forEach(card => {
     card.addEventListener('click', () => {
-      document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
+      planCards.forEach(c => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); c.tabIndex = -1; });
       card.classList.add('selected');
+      card.setAttribute('aria-checked', 'true'); card.tabIndex = 0;
       state.plan = card.dataset.plan;
       state.price = card.dataset.price;
       state.unit = card.dataset.unit;
@@ -706,7 +723,7 @@
 
   document.getElementById('restartBtn').addEventListener('click', () => {
     document.getElementById('formAtleta').reset();
-    document.querySelectorAll('.plan').forEach(c => c.classList.remove('selected'));
+    planCards.forEach((c, i) => { c.classList.remove('selected'); c.setAttribute('aria-checked', 'false'); c.tabIndex = i === 0 ? 0 : -1; });
     document.getElementById('toStep3').disabled = true;
     document.getElementById('hintMonthly').style.display = 'none'; document.getElementById('hintSingle').style.display = 'none';
     cGuardian.checked = cTerms.checked = cWaiver.checked = cMedia.checked = false; sig.value = ''; syncPay();
